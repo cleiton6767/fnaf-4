@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>FNAF 4: Edição Batata Multiplayer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="ui">
+    <h1 id="roleTitle">A ligar ao servidor...</h1>
+    <p id="clock">12 AM</p>
+    <p id="statusMsg"></p>
+  </div>
+
+  <canvas id="gameCanvas" width="800" height="450"></canvas>
+
+  <div id="kidControls" class="controls hidden">
+    <button onclick="toggleDoor('left')">Porta Esquerda [A]</button>
+    <button onmousedown="flashlight(true)" onmouseup="flashlight(false)">Lanterna (Segurar) [ESPAÇO]</button>
+    <button onclick="toggleDoor('right')">Porta Direita [D]</button>
+  </div>
+
+  <div id="nightmareControls" class="controls hidden">
+    <button onclick="moveNM('hall')">Esconder no Corredor</button>
+    <button onclick="moveNM('doorLeft')">Ir para Porta Esquerda</button>
+    <button onclick="moveNM('doorRight')">Ir para Porta Direita</button>
+    <button class="danger" onclick="moveNM('attack')">JUMPSCARE!</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
