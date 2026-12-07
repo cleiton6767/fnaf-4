@@ -2,28 +2,47 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>FNAF 4: Edição Batata Multiplayer</title>
+  <title>FNAF 4: Edição Deluxe Multiplayer</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="ui">
-    <h1 id="roleTitle">A ligar ao servidor...</h1>
-    <p id="clock">12 AM</p>
-    <p id="statusMsg"></p>
+  <div id="topBar">
+    <span id="roleTitle">A ligar...</span>
+    <span id="clock">12 AM</span>
+    <div id="staminaContainer">
+      <span>ESTAMINA:</span>
+      <div id="staminaBarBg"><div id="staminaBarFill"></div></div>
+    </div>
   </div>
 
-  <canvas id="gameCanvas" width="800" height="450"></canvas>
+  <p id="statusMsg"></p>
 
+  <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+  <!-- Controlos do Miúdo -->
   <div id="kidControls" class="controls hidden">
-    <button onclick="toggleDoor('left')">Porta Esquerda [A]</button>
-    <button onmousedown="flashlight(true)" onmouseup="flashlight(false)">Lanterna (Segurar) [ESPAÇO]</button>
-    <button onclick="toggleDoor('right')">Porta Direita [D]</button>
+    <div class="btn-group">
+      <button onclick="moveKid('center')">Centro (Câmaras) [S]</button>
+      <button id="btnHoldDoor" onmousedown="holdDoor(true)" onmouseup="holdDoor(false)" onmouseleave="holdDoor(false)">Segurar Porta/Armário [SHIFT]</button>
+      <button onmousedown="flashlight(true)" onmouseup="flashlight(false)" onmouseleave="flashlight(false)">Lanterna [ESPAÇO]</button>
+    </div>
+    <div id="camControls" class="btn-group">
+      <button onclick="setCam(null)">Desligar Monitor</button>
+      <button onclick="setCam('doorLeft')">CAM 1: Corredor Esq.</button>
+      <button onclick="setCam('closet')">CAM 2: Armário</button>
+      <button onclick="setCam('doorRight')">CAM 3: Corredor Dir.</button>
+      <button onclick="setCam('bed')">CAM 4: Debaixo da Cama</button>
+    </div>
   </div>
 
+  <!-- Controlos do Nightmare -->
   <div id="nightmareControls" class="controls hidden">
-    <button onclick="moveNM('hall')">Esconder no Corredor</button>
-    <button onclick="moveNM('doorLeft')">Ir para Porta Esquerda</button>
-    <button onclick="moveNM('doorRight')">Ir para Porta Direita</button>
+    <p id="cooldownText">Habilidades prontas!</p>
+    <button onclick="moveNM('hall')">Recuar (Corredor)</button>
+    <button onclick="moveNM('doorLeft')">Ir Porta Esquerda</button>
+    <button onclick="moveNM('closet')">Entrar no Armário</button>
+    <button onclick="moveNM('doorRight')">Ir Porta Direita</button>
+    <button onclick="moveNM('bed')">Ir para a Cama</button>
     <button class="danger" onclick="moveNM('attack')">JUMPSCARE!</button>
   </div>
 
