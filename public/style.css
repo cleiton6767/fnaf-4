@@ -1,0 +1,28 @@
+body {
+  background-color: #080808;
+  color: #e0e0e0;
+  font-family: 'Courier New', monospace;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+canvas {
+  border: 3px solid #330000;
+  background-color: #000;
+  display: block;
+  margin: 10px auto;
+}
+.controls button {
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
+}
+.controls button:hover { background: #444; }
+.controls button.danger { background: #880000; border-color: #ff0000; font-weight: bold; }
+.hidden { display: none; }
+#clock { font-size: 24px; color: #ff3333; font-weight: bold; }
+#statusMsg { color: #ffcc00; height: 20px; }
