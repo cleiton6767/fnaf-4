@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>FNAF 4: Edição Deluxe Multiplayer</title>
+  <title>FNAF 4: Agora Sim Com Cenários</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,17 +21,19 @@
 
   <!-- Controlos do Miúdo -->
   <div id="kidControls" class="controls hidden">
-    <div class="btn-group">
-      <button onclick="moveKid('center')">Centro (Câmaras) [S]</button>
-      <button id="btnHoldDoor" onmousedown="holdDoor(true)" onmouseup="holdDoor(false)" onmouseleave="holdDoor(false)">Segurar Porta/Armário [SHIFT]</button>
-      <button onmousedown="flashlight(true)" onmouseup="flashlight(false)" onmouseleave="flashlight(false)">Lanterna [ESPAÇO]</button>
-    </div>
-    <div id="camControls" class="btn-group">
-      <button onclick="setCam(null)">Desligar Monitor</button>
+    <div id="roomBtns" class="btn-group">
+      <span>Clica no cenário para ir até à porta, ou usa as câmaras:</span><br>
+      <button onclick="setCam(null)">Ver Quarto (Cenário 1)</button>
       <button onclick="setCam('doorLeft')">CAM 1: Corredor Esq.</button>
       <button onclick="setCam('closet')">CAM 2: Armário</button>
       <button onclick="setCam('doorRight')">CAM 3: Corredor Dir.</button>
-      <button onclick="setCam('bed')">CAM 4: Debaixo da Cama</button>
+      <button onclick="setCam('bed')">CAM 4: Cama</button>
+    </div>
+
+    <div id="doorBtns" class="btn-group hidden">
+      <button onmousedown="holdDoor(true)" onmouseup="holdDoor(false)" onmouseleave="holdDoor(false)">FECHAR PORTA (Segurar) [SHIFT]</button>
+      <button onmousedown="flashlight(true)" onmouseup="flashlight(false)" onmouseleave="flashlight(false)">LIGAR LANTERNA [ESPAÇO]</button>
+      <button onclick="moveKid('center')">⬅ VOLTAR AO QUARTO (Cenário 1) [S]</button>
     </div>
   </div>
 
